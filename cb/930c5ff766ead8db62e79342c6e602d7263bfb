@@ -1,0 +1,21 @@
+fabrication/fix_toolkit.py
+  s_d8d78227a627c8::t_2789cff695c6df 1-26
+fabrication/README.md
+  s_d8d78227a627c8::t_2789cff695c6df 147-163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb930c5ff766ead8db62e79342c6e602d7263bfb",
+  "prompts": {},
+  "sessions": {
+    "s_d8d78227a627c8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a72-8fe6-7592-b940-37779a243dec",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
