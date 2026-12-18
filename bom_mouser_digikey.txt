@@ -1,3 +1,6 @@
+Historical single-LED design with compass and IR receiver.
+For revision 3 use fabrication/parts.csv and fabrication/README.md.
+
 Mouser
 --------------------------------------------------------------------------------
 QTY  Mouser Part No           MPN                   Description

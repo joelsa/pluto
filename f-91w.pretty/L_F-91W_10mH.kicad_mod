@@ -1,0 +1,198 @@
+(footprint "L_F-91W_10mH"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Original F-91W buzzer coil, 4.20 mm pitch, 3.00 mm inner gap, hand solder")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "861ebc6a-7f26-4634-a00e-d34241c101c2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_F-91W_10mH"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f1ab956c-b2ec-445e-aeac-9ef89dcd83fa")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c127414c-4165-420c-9ea8-0ef27ab8a264")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d7cbba34-a8ae-4996-8d43-a00cd20d8675")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.95 -0.91)
+		(end 2.95 -0.91)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "afe540a2-ef6d-40b2-819f-49ac23b880d8")
+	)
+	(fp_line
+		(start -2.95 0.87)
+		(end -2.95 -0.91)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6567a2d3-00fb-4b47-935e-d415f3e7a25f")
+	)
+	(fp_line
+		(start -1.54 0.87)
+		(end -2.95 0.87)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a6587e18-96cc-4e00-b10f-11b2aad5c190")
+	)
+	(fp_line
+		(start -1.31 1.33)
+		(end -1.54 0.87)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7bbbba11-695f-42a4-a743-46e8383b2da3")
+	)
+	(fp_line
+		(start -0.89 1.79)
+		(end -1.31 1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "baee921a-6802-4f12-af2c-51e312c5f75f")
+	)
+	(fp_line
+		(start -0.34 2.01)
+		(end -0.89 1.79)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7eaf663b-74a5-46d3-abd0-720d26547bc9")
+	)
+	(fp_line
+		(start 0.34 2.01)
+		(end -0.34 2.01)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c453798b-ed7f-4618-857b-4aaa332a58cd")
+	)
+	(fp_line
+		(start 0.89 1.79)
+		(end 0.34 2.01)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5576a0e8-cfb2-49ce-a740-56ca8a6817f1")
+	)
+	(fp_line
+		(start 1.31 1.33)
+		(end 0.89 1.79)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "686e3fc5-9fad-43c0-958e-7fec23122818")
+	)
+	(fp_line
+		(start 1.54 0.87)
+		(end 1.31 1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ac7bfe53-378b-4814-83fb-26711480ed9d")
+	)
+	(fp_line
+		(start 2.95 -0.91)
+		(end 2.95 0.87)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a0d11f99-c666-4b39-a933-a4aa47da129d")
+	)
+	(fp_line
+		(start 2.95 0.87)
+		(end 1.54 0.87)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "24ef67b8-cc57-4475-9877-523dcf04424e")
+	)
+	(fp_circle
+		(center 0 0.51)
+		(end 1.4 0.51)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "679fbda7-e711-461c-9caf-c0caa96914ad")
+	)
+	(pad "1" smd rect
+		(at 2.1 0)
+		(size 1.2 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "c90cfbd9-2062-47d3-a8fa-afff8dff11f7")
+	)
+	(pad "2" smd rect
+		(at -2.1 0)
+		(size 1.2 1.5)
+		(layers "F.Cu" "F.Mask")
+		(uuid "158eb687-8f14-4e52-ac9c-4cf7fbd7614e")
+	)
+	(embedded_fonts no)
+)

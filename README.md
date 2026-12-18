@@ -4,68 +4,58 @@ software side of things, see [pluto-fw](https://github.com/carrotIndustries/plut
 Looking for pictures? [There you go.](photos/)
 You can discuss the project and ask questions on the [EEVblog forum](http://www.eevblog.com/forum/oshw/diy-watch-based-on-the-casio-f-91w/)
 
+# Building revision 3
+
+Open [f-91w.kicad_pro](f-91w.kicad_pro) with KiCad 10 and its standard
+libraries. The project includes the watch-specific symbols and footprints.
+The current board has two backlights. The earlier photographs, legacy
+`.sch` files and historical discussion describe a different revision with
+a compass and an infrared receiver.
+
+Start with the [JLCPCB order and assembly notes](fabrication/README.md).
+The [Gerber ZIP](output.zip) is for one board with four factory-routed
+plated half-holes. The case requires **0.60 mm** board thickness.
+Select **Plugged** for the [51 watch vias](fabrication/via-clearances.pdf).
+Check the donor parts against the [printable assembly drawing](fabrication/assembly.pdf)
+before ordering a batch. This revision has not been physically test-fitted.
+
+- [Schematic](f-91w.pdf) and [full parts list](fabrication/parts.csv)
+- [JLCPCB assembly BOM](fabrication/BOM.csv) and [placement file](fabrication/CPL.csv)
+- [Kitspace purchasing list](1-click-bom.csv)
+
+## Programming fixture
+
+The [adjustable pogo-pin fixture](programmer/README.md) holds the watch
+with the display visible. It has a TI MSP-FET connector, a four-pin
+Spy-Bi-Wire header, three buttons and a piezo sounder connected to P12.
+Remove the battery and clip before insertion. Use 3.3 V power and logic only.
+Use the [fixture PCB files](programmer/production/pluto-jig.zip)
+and [printable holder](programmer/holder/print-set.3mf) for this accessory.
+
 # Features
 - Displays time in decimal/binary/hexadecimal base
 - Multiple alarms
 - Multiple countdown timers
 - Uses RTTTL ringtones for alarm sound
 - Stopwatch
-- Compass
 - Speedometer (Enter distance, watch measures time and displays speed in km/h)
 - Generation of time-based one-time passwords according to RFC 6238 (WIP)
 - Menu-driven interface
-- Infrared receiver for software updates and TOTP secret transfer (WIP)
 - Useless customisation (Key beep frequency, etc.)
 - greater than 1 year battery life (estimate based on current consumption)
 
 
 # Hardware
-Pluto replaces the PCB of the Casio F-91W with a custom one containing 
-a MSP430FR6972 MCU, a digital magnetometer (compass) and a 38 kHz 
-infrared receiver for software updates and communication. Due to 
-careful planning and luck, the Pluto PCB perfectly fits inside of the 
-F-91W's mounting frame, although it houses many more components.
 
-- [Schematic as PDF](f-91w.pdf)
-- [Kitspace page with BOM and links to buy the parts](https://kitspace.org/boards/github.com/carrotIndustries/pluto)
-- [BOM](f-91w.bom)
-- [Kitspace BOM](1-click-bom.csv)
-- [BOM with Mouser and Digikey part numbers](bom_mouser_digikey.txt)
+The MSP430FR6972 drives the original glass LCD through the case's zebra
+strip. Program it with Spy-Bi-Wire using P3 (TEST), P4 (RESET), P13 (GND)
+and P14 (VCC). The left and right LEDs each run between two GPIO pins.
+Drive LED_1 high and LED_2 low for D1, or LED_3 high and LED_4 low for D2.
 
-## MCU
-The MSP430FR6972 is a low-power 16bit MCU with integrated segment LCD 
-controller. It can be programmed and debugged using the two-wire 
-SBW interface accessible through holes in the mounting frame. 
-
-## Digital Magnetometer
-The MAG3110 compass is connected to the MCU via I²C. To reduce its power 
-consumption to zero when not in use, it's powered from GPIO pin. Due to 
-layout constraints, the MCU's I²C interface can't be used, so the 
-MCU's firmware has to implement a bit-banged I²C master controller.
-
-## Infrared Receiver
-The TSOP57338 38kHz IR receiver is powered from GPIO pin as well since 
-it doesn't have any power saving modes. Transmitter and firmware 
-support are WIP.
-
-## Other components
-The backlight LED is connected to two GPIO pins, so that LEDs of either 
-orientation can be fitted.
-The driving circuit for the buzzer uses an inductor (measured approx. 
-10mH) to boost the battery voltage for increased volume.
-
-## PCB
-We manufactured the PCB at [elecrow](http://www.elecrow.com). PCB 
-thickness has to be 0.6mm for the PCB to fit between battery clip and plastic 
-frame. Note that the PCB has "castellated vias" (for contacting the 
-button springs) as PCB manufacturers usually surcharge for these. We 
-chose to use ENIG (gold) finish since the original PCB is gold-plated 
-as well and Casio wouldn't have done so if this wasn't strictly 
-necessary. Unfortunately, not all vias are covered with solder mask due 
-manufacturing details (in the gerber files, they are), so you'll have 
-to insulate the bottom side of the PCB from the battery with sticky 
-tape.
-
+The piezo sounder in the case back uses the original watch's approximately
+10 mH boost coil. Hand solder the salvaged winding at L1. The crystal sits
+in the routed window beside the coil. Keep the can insulated from C1 and
+the battery.
 
 # Software
 For details on the software, see the software repository at 

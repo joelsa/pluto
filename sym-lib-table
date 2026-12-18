@@ -1,4 +1,4 @@
 (sym_lib_table
-  (lib (name f-91w-rescue)(type Legacy)(uri ${KIPRJMOD}/f-91w-rescue.lib)(options "")(descr ""))
-  (lib (name f-91w1)(type Legacy)(uri ${KIPRJMOD}/f-91w.lib)(options "")(descr ""))
+  (version 7)
+  (lib (name "Pluto")(type "KiCad")(uri "${KIPRJMOD}/Pluto.kicad_sym")(options "")(descr "Pluto watch display and microcontroller"))
 )

@@ -1,0 +1,129 @@
+(footprint "LED_OSRAM_Y876"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "OSRAM Micro SIDELED Y876, light towards +Y, cathode 1")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "a786bc02-9480-4c20-b9ba-0079b5182bfc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_OSRAM_Y876"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "32823a10-f568-4166-852f-0c132773eb02")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9ec2b2ec-b900-4366-951b-5969231ef506")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1797958a-da93-45f5-8e27-eb4bb41a41c2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.6 -0.66)
+		(end -1.27 -0.66)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "19bdb90e-3eb4-45ee-8d4f-8f1d862d628e")
+	)
+	(fp_rect
+		(start -1.96 -0.79)
+		(end 1.96 0.79)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b0496afc-d273-4a91-a082-9e2e87294479")
+	)
+	(fp_line
+		(start -0.85 -0.6)
+		(end -0.85 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b056fa71-2d7d-4828-afac-1ad0f6434a4d")
+	)
+	(fp_line
+		(start -0.3 0.35)
+		(end 0 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "dd061f99-3b5f-4d4b-9bd2-3fa15c3ae666")
+	)
+	(fp_line
+		(start 0.3 0.35)
+		(end 0 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e0fe6f64-595d-4851-bfbb-760ebb1f3b3a")
+	)
+	(fp_rect
+		(start -1.1 -0.6)
+		(end 1.1 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "04cc2b13-1966-429c-be15-861368e602d4")
+	)
+	(pad "1" smd rect
+		(at -1.45 0)
+		(size 0.7 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ae2547f1-075a-40bb-bd46-c8bb0d94e0ef")
+	)
+	(pad "2" smd rect
+		(at 1.45 0)
+		(size 0.7 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "cb2a77ef-41d6-4615-9a5d-22b3e5505d5e")
+	)
+	(embedded_fonts no)
+)

@@ -9,8 +9,17 @@
 *.bak
 *.bck
 *.dcm
-*.drl
 *.kicad_pcb-bak
 *.net
 _saved_*
 *.xml
+
+# Local KiCad state
+*.kicad_prl
+*-backups/
+_autosave-*
+~*.lck
+
+# Manufacturing files for Kitspace
+!/output/f-91w-*.g??
+!/output/f-91w-*.drl
