@@ -1,0 +1,19 @@
+programmer/pluto-jig.kicad_pcb
+  s_3674cc04d2811d::t_750a26a28993b4 5151,5552-5553,5558-5559,5563,5569-5570,5596,5640-5652,5657-5658,5662-5663,5668-5680,5696,5706-5716,5750-5751,5756-5757
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ccea006b2756901e830ca8bf882e75288dfaa042",
+  "prompts": {},
+  "sessions": {
+    "s_3674cc04d2811d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28843-d903-7000-9174-b90c9ee996c3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
