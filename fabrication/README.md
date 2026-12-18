@@ -144,3 +144,20 @@ creates the ZIP in an empty staging directory, refreshes the individual
 Gerbers and drills in `output/`, and updates the schematic PDF, Kitspace
 list and three CSVs. Review the assembly drawing, battery contact drawing
 and clearance map separately after any layout change.
+
+### Optional Fabrication Toolkit fix for KiCad 10
+
+Fabrication Toolkit 5.2.0 can fail with `FOOTPRINT.Duplicate() missing 1
+required positional argument: 'addToParentGroup'` when it reaches C2 and C3
+at 135°. The [fix](fix_toolkit.py) uses a temporary footprint copy to
+calculate placement. For a standard Linux installation, close KiCad and
+run this from the repository root.
+
+```sh
+python3 fabrication/fix_toolkit.py "$HOME/.local/share/kicad/10.0/3rdparty/plugins/com_github_bennymeg_JLC-Plugin-for-KiCad/process.py"
+```
+
+The fix only changes the installed plugin. For ordering, use the project
+exporter above. It applies the Q1 rotation correction and checks via
+clearance. Toolkit 5.2.0 can also change the project's solder mask to
+copper clearance from 0.09 mm to 0.005 mm.
