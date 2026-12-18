@@ -5148,7 +5148,7 @@
 	)
 	(gr_poly
 		(pts
-			(xy 148.5 71.4) (xy 158.5 88.15) (xy 138.5 88.15)
+			(xy 147.45 70.7) (xy 158.8 88.15) (xy 136.1 88.15)
 		)
 		(stroke
 			(width 0.32)
@@ -5549,25 +5549,25 @@
 			)
 		)
 	)
-	(gr_text "do not place the watch PCB"
-		(at 120 107.4 0)
+	(gr_text "Never place the watch PCB with its battery"
+		(at 120 107.37 0)
 		(layer "F.SilkS")
 		(uuid "4138dcec-5a48-57d2-80f1-5ae8540629bb")
 		(effects
 			(font
-				(size 1.1 1.1)
-				(thickness 0.18)
+				(size 1.08 1.08)
+				(thickness 0.175)
 			)
 		)
 	)
-	(gr_text "with battery in here."
+	(gr_text "connected in the fixture."
 		(at 120 109.38 0)
 		(layer "F.SilkS")
 		(uuid "857622e7-5801-55ce-9613-b694b3d80bf0")
 		(effects
 			(font
-				(size 1.1 1.1)
-				(thickness 0.18)
+				(size 1.08 1.08)
+				(thickness 0.175)
 			)
 		)
 	)
@@ -5593,7 +5593,7 @@
 			)
 		)
 	)
-	(gr_text "J2 SBW"
+	(gr_text "SBW"
 		(at 132.31 61.7 0)
 		(layer "F.SilkS")
 		(uuid "3fd9c992-9123-5b70-909e-34d8deb0ed7b")
@@ -5637,25 +5637,47 @@
 			)
 		)
 	)
-	(gr_text "power and"
-		(at 148.5 82.5 0)
+	(gr_text "Attention:"
+		(at 147.45 78.85 0)
+		(layer "F.SilkS")
+		(uuid "538f7fe2-9842-5dca-8d70-96db0aeebc2a")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(gr_text "Power and"
+		(at 147.45 81.1 0)
 		(layer "F.SilkS")
 		(uuid "6b87b76f-2d8d-5d9e-9caf-2cafce46ac47")
 		(effects
 			(font
-				(size 1.17 1.17)
-				(thickness 0.19)
+				(size 1.14 1.14)
+				(thickness 0.18)
 			)
 		)
 	)
-	(gr_text "logic only"
-		(at 148.5 85.3 0)
+	(gr_text "Logic are"
+		(at 147.45 83.32 0)
 		(layer "F.SilkS")
 		(uuid "673cfc79-9268-5460-965b-ce5e3dbd2379")
 		(effects
 			(font
-				(size 1.17 1.17)
-				(thickness 0.19)
+				(size 1.14 1.14)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "Development Fixture"
+		(at 91.7 75.1 0)
+		(layer "F.SilkS")
+		(uuid "c0ee92b4-a72a-597d-832f-32bd671cf484")
+		(effects
+			(font
+				(size 1.15 1.15)
+				(thickness 0.185)
 			)
 		)
 	)
@@ -5671,13 +5693,24 @@
 		)
 	)
 	(gr_text "Important:"
-		(at 120 105.3 0)
+		(at 120 105.22 0)
 		(layer "F.SilkS")
 		(uuid "331e6f06-e55f-523f-ab8f-e8d265a8a6e6")
 		(effects
 			(font
 				(size 1.32 1.32)
 				(thickness 0.24)
+			)
+		)
+	)
+	(gr_text "3V3-only!"
+		(at 147.45 85.94 0)
+		(layer "F.SilkS")
+		(uuid "2962a725-0493-5a10-8cc0-04386a9d439b")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.235)
 			)
 		)
 	)
@@ -5714,25 +5747,14 @@
 			)
 		)
 	)
-	(gr_text "3.3 V"
-		(at 148.5 78.95 0)
-		(layer "F.SilkS")
-		(uuid "538f7fe2-9842-5dca-8d70-96db0aeebc2a")
-		(effects
-			(font
-				(size 1.42 1.42)
-				(thickness 0.24)
-			)
-		)
-	)
-	(gr_text "PLUTO"
-		(at 91.5 73.2 0)
+	(gr_text "Pluto"
+		(at 91.7 70.95 0)
 		(layer "F.SilkS")
 		(uuid "32a60e67-2be0-5d18-8ec9-5b5716c113e0")
 		(effects
 			(font
-				(size 2.05 2.05)
-				(thickness 0.33)
+				(size 2.55 2.55)
+				(thickness 0.4)
 			)
 		)
 	)
