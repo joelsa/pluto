@@ -1,0 +1,59 @@
+fabrication/receiver.html
+  s_3674cc04d2811d::t_9a5f8ede55783e 39
+fabrication/BOM.csv
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 7,9
+fabrication/CPL.csv
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 9,14
+output/f-91w-B_Cu.gbl
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,9
+output/f-91w-F_Mask.gts
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,9
+fabrication/parts.csv
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 10,15
+fabrication/export.py
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 62-63
+output/f-91w-NPTH.drl
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,4
+output/f-91w-B_Mask.gbs
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,9
+f-91w.pretty/Q_Everlight_ALS-PT19-315C.kicad_mod
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 1-120
+f-91w.kicad_sch
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 4004,9147,9149-9150,9174,9251,11549,11551-11552,11576,11653
+output/f-91w-PTH.drl
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,4
+output/f-91w-F_Silkscreen.gto
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,9
+output/f-91w-job.gbrjob
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 8
+fabrication/README.md
+  s_3674cc04d2811d::t_9a5f8ede55783e 6-7,64,66-69,82,88,92,98,154-156,161
+output/f-91w-F_Paste.gtp
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,9,40-41,164-173
+1-click-bom.csv
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 8,10
+f-91w.kicad_pcb
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 4411,4415,4511,4524,4571,4578,4595,4599-4600,4697,4710,4768,4776
+output/f-91w-Edge_Cuts.gm1
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,8
+README.md
+  s_3674cc04d2811d::t_9a5f8ede55783e 56-59
+output/f-91w-F_Cu.gtl
+  s_3674cc04d2811d::t_2ef2b886a0bd0a 2,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a2e3ec3c4b4d0762f68450f3f4d1c7777adbb08",
+  "prompts": {},
+  "sessions": {
+    "s_3674cc04d2811d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28843-d903-7000-9174-b90c9ee996c3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
