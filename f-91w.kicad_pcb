@@ -4408,11 +4408,11 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "f-91w:Q_Everlight_ALS-PT19-315C_NoPaste"
+	(footprint "f-91w:Q_Everlight_ALS-PT19-315C"
 		(layer "F.Cu")
 		(uuid "5f97bc13-2416-5551-bd8c-47259f013e09")
 		(at 50.34 100.2 180)
-		(descr "Everlight ALS-PT19-315C/L177/TR8, 1.7 x 0.8 x 0.6 mm, green dot at emitter (2), hand solder, no paste")
+		(descr "Everlight ALS-PT19-315C/L177/TR8, 1.7 x 0.8 x 0.6 mm, green dot at emitter (2)")
 		(property "Reference" "Q2"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -4508,7 +4508,7 @@
 				)
 			)
 		)
-		(property "Assembly" "DNP"
+		(property "Assembly" "SMT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4521,7 +4521,7 @@
 			)
 		)
 		(path "/0cd36589-4071-5d79-af9f-3e5dc140d5b3")
-		(attr smd exclude_from_pos_files exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 0.53 -0.6)
@@ -4568,14 +4568,14 @@
 		(pad "1" smd rect
 			(at -0.75 0 180)
 			(size 0.8 0.8)
-			(layers "F.Cu" "F.Mask")
+			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/OPT_EN")
 			(uuid "60fd62c2-f79d-5a0c-9c98-092333e18c28")
 		)
 		(pad "2" smd rect
 			(at 0.75 0 180)
 			(size 0.8 0.8)
-			(layers "F.Cu" "F.Mask")
+			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/OPT_RX")
 			(uuid "a3275527-73a7-510f-8fe5-9f16bd736383")
 		)
@@ -4592,11 +4592,12 @@
 			)
 		)
 	)
-	(footprint "f-91w:R_0402_1005Metric_NoPaste"
+	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "6cd69fe7-b9b3-5a89-a098-9fdd37da3b9e")
 		(at 50.1 101.62)
-		(descr "0402 1005 metric, hand solder, no paste")
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
 		(property "Reference" "R5"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -4693,7 +4694,7 @@
 				)
 			)
 		)
-		(property "Assembly" "DNP"
+		(property "Assembly" "SMT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4706,7 +4707,7 @@
 			)
 		)
 		(path "/f73a1a29-f71d-5b7f-bbd5-f2c001d9c00e")
-		(attr smd exclude_from_pos_files exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.153641 -0.38)
@@ -4764,7 +4765,7 @@
 		(pad "1" smd roundrect
 			(at -0.51 0)
 			(size 0.54 0.64)
-			(layers "F.Cu" "F.Mask")
+			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/OPT_RX")
 			(uuid "6aa59353-d8cf-53ad-aac3-9a2197be38e7")
@@ -4772,7 +4773,7 @@
 		(pad "2" smd roundrect
 			(at 0.51 0)
 			(size 0.54 0.64)
-			(layers "F.Cu" "F.Mask")
+			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "c3ffb206-6520-50a2-9d61-e583d96b4584")

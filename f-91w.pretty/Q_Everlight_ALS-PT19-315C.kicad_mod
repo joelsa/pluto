@@ -1,9 +1,9 @@
-(footprint "Q_Everlight_ALS-PT19-315C_NoPaste"
+(footprint "Q_Everlight_ALS-PT19-315C"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Everlight ALS-PT19-315C/L177/TR8, 1.7 x 0.8 x 0.6 mm, green dot at emitter (2), hand solder, no paste")
+	(descr "Everlight ALS-PT19-315C/L177/TR8, 1.7 x 0.8 x 0.6 mm, green dot at emitter (2)")
 	(property "Reference" "REF**"
 		(at 0 -2 0)
 		(layer "F.SilkS")
@@ -15,7 +15,7 @@
 			)
 		)
 	)
-	(property "Value" "Q_Everlight_ALS-PT19-315C_NoPaste"
+	(property "Value" "Q_Everlight_ALS-PT19-315C"
 		(at 0 2 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -49,7 +49,7 @@
 			)
 		)
 	)
-	(attr smd exclude_from_pos_files)
+	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start 0.53 -0.6)
@@ -96,13 +96,13 @@
 	(pad "1" smd rect
 		(at -0.75 0)
 		(size 0.8 0.8)
-		(layers "F.Cu" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "78df1c41-7a96-50af-9062-970df7d1e893")
 	)
 	(pad "2" smd rect
 		(at 0.75 0)
 		(size 0.8 0.8)
-		(layers "F.Cu" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "bd3bdb8a-8c23-578a-b626-1eac9bb422fd")
 	)
 	(embedded_fonts no)

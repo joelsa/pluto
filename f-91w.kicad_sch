@@ -4001,7 +4001,7 @@
 		)
 		(uuid "47e79ac6-04cd-4252-9da4-96dc95d796af")
 	)
-	(text "Optical receiver   /   DNP"
+	(text "Optical receiver"
 		(exclude_from_sim no)
 		(at 242.57 129.54 0)
 		(effects
@@ -9144,10 +9144,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
+		(in_pos_files yes)
+		(dnp no)
 		(uuid "0cd36589-4071-5d79-af9f-3e5dc140d5b3")
 		(property "Reference" "Q2"
 			(at 260.35 138.43 0)
@@ -9171,7 +9171,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "f-91w:Q_Everlight_ALS-PT19-315C_NoPaste"
+		(property "Footprint" "f-91w:Q_Everlight_ALS-PT19-315C"
 			(at 255.27 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -9248,7 +9248,7 @@
 				)
 			)
 		)
-		(property "Assembly" "DNP"
+		(property "Assembly" "SMT"
 			(at 255.27 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -11546,10 +11546,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
+		(in_pos_files yes)
+		(dnp no)
 		(uuid "f73a1a29-f71d-5b7f-bbd5-f2c001d9c00e")
 		(property "Reference" "R5"
 			(at 260.35 152.4 0)
@@ -11573,7 +11573,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "f-91w:R_0402_1005Metric_NoPaste"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 257.81 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11650,7 +11650,7 @@
 				)
 			)
 		)
-		(property "Assembly" "DNP"
+		(property "Assembly" "SMT"
 			(at 257.81 153.67 0)
 			(hide yes)
 			(show_name no)

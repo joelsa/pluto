@@ -59,6 +59,8 @@ def assembly(tmp, fab, gerbers):
         name = footprint.split(":")[-1]
         package = {"Texas_RGC0064B": "VQFN-64-EP(9x9)", "R_0402": "0402",
                    "C_0402": "0402"}.get("_".join(name.split("_")[:2]), name)
+        if name == "Q_Everlight_ALS-PT19-315C":
+            package = "0603"
         if method == "SMT":
             bom.append((value, ",".join(refs), package, lcsc))
         if lcsc or refs == ["BT1"]:

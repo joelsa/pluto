@@ -3,8 +3,8 @@
 Use the [single-board Gerber ZIP](../output.zip) for fabrication. For assembly,
 upload [BOM.csv](BOM.csv) and [CPL.csv](CPL.csv) separately. The
 [parts list](parts.csv) includes BT1, U2 and Y1 for hand assembly.
-[L1](#buzzer-coil-l1) and the [optional receiver Q2 and R5](#optical-receiver-q2-and-r5)
-are DNP and omitted from all three files. The [assembly
+[Q2 and R5](#optical-receiver-q2-and-r5) are factory fitted.
+[L1](#buzzer-coil-l1) is DNP and omitted from all three files. The [assembly
 drawing](assembly.pdf) shows both faces and has a 1:1 fit guide. Print on A4
 at 100% and measure the 10 mm bar before comparing the frame or donor coil.
 
@@ -61,10 +61,12 @@ and [castellated panel guidance](https://jlcpcb.com/blog/castellated-pcbs-introd
 
 ## Parts and placement
 
-The assembly list has **12 placements** on nine lines. R1–R4 and C1–C4 are
+The assembly list has **14 placements** on ten lines. R1–R5 and C1–C4 are
 JLCPCB Basic parts at lookup. The [MCU](https://jlcpcb.com/partdetail/C2053563),
-[side-view LEDs](https://jlcpcb.com/partdetail/C2899936) and
-[transistor](https://jlcpcb.com/partdetail/C51315135) are Extended.
+[side-view LEDs](https://jlcpcb.com/partdetail/C2899936),
+[buzzer transistor](https://jlcpcb.com/partdetail/C51315135) and
+[phototransistor](https://jlcpcb.com/partdetail/EverlightElec-ALS_PT19_315C_L177TR8/C146233)
+are Extended.
 Check pricing, stock and order minimums before paying, particularly for Q1.
 The [CBI BC846BT](https://datasheet.lcsc.com/datasheet/pdf/7ddff9a6f18cd59565fc65e876a59184.pdf?productCode=C51315135)
 has a 65 V collector-emitter rating and a SOT-523 package. The JLCPCB
@@ -77,22 +79,23 @@ coordinates are millimetres from the same origin as the Gerbers and drills.
 The angles use KiCad's counterclockwise convention with a 180° correction
 for Q1 based on the [supplier library](https://easyeda.com/api/products/C51315135/components?version=6.4.19.5).
 JLCPCB's machine library can use a different zero angle, particularly for
-the LEDs. Confirm these four orientations visually.
+the LEDs. Confirm these five orientations visually.
 
 | Designator | Orientation with LCD contacts at the top |
 | --- | --- |
 | U1 | Pin 1 at the upper right, on the top row. Solder the exposed pad to GND. |
 | Q1 | Pin 1 base at lower right, pin 2 emitter at upper right, pin 3 collector at left. |
+| Q2 | Green dot on the left at emitter 2, above the white line. Collector 1 on the right. |
 | D1 | Left edge, emits right toward the LCD. Cathode at bottom. |
 | D2 | Right edge, emits left toward the LCD. Cathode at top. |
 
-The short white lines mark the cathodes. Check the inward-facing windows
+The short white lines beside D1 and D2 mark their cathodes. Check the inward-facing windows
 in KiCad's 3D Viewer against the [OSRAM package drawing](https://look.ams-osram.com/m/b8aabf0a68aa28/original/LO-Y876.pdf#page=14).
 
 The [TI package drawing](https://www.ti.com/lit/ds/symlink/msp430fr6972.pdf)
 specifies RGC0064B for U1. The layout uses a 4.25 mm square exposed pad
 with four paste apertures. The ordinary vias sit outside the solder paste.
-The LCD strip, test points, case contacts, L1, Y1, Q2 and R5 are paste-free.
+The LCD strip, test points, case contacts, L1 and Y1 are paste-free.
 
 ## Hand assembly and first fit
 
@@ -148,13 +151,14 @@ resulting pads measure **1.60 × 1.20 mm** on **4.60 mm centres**.
 
 ### Optical receiver Q2 and R5
 
-Leave both parts off for factory assembly. To try receiving light from a
-phone screen, hand solder both in the lower left recess of the plastic frame.
+Q2 and R5 have solder paste on both pads and appear in the assembly BOM
+and placement file. The [supplier footprint](https://easyeda.com/api/products/C146233/components?version=6.4.19.5)
+puts collector 1 on the left at 0°, so the CPL uses 180° for Q2.
 The [placement preview](receiver.html) projects the footprints onto the
 [frame scan](../mech/frame.png) and the [LCD photo](../photos/frame.jpg).
 Open it locally with the repository's image folders in place.
 
-| Part | Centre in KiCad, mm | Hand-fit option |
+| Part | Centre in KiCad, mm | Factory-fitted part |
 | --- | --- | --- |
 | Q2 | X 50.34, Y 100.20 | [Everlight ALS-PT19-315C/L177/TR8, C146233](https://jlcpcb.com/partdetail/EverlightElec-ALS_PT19_315C_L177TR8/C146233), 1.7 × 0.8 × 0.6 mm nominal |
 | R5 | X 50.10, Y 101.62 | [47 kΩ 0402, C25792](https://jlcpcb.com/partdetail/C25792), the same resistor as R2 |

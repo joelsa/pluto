@@ -53,10 +53,10 @@ and P14 (VCC). Both side-view LEDs point inward toward the LCD.
 For D1, drive LED_2 (PJ.1) high and use active-low PWM on LED_1 (P1.0).
 For D2, drive LED_4 (PJ.7) high and LED_3 (PJ.6) low.
 
-The [optional optical receiver](fabrication/README.md#optical-receiver-q2-and-r5)
-sits behind the left side of the display. Q2 and R5 are **DNP**. PJ.3
-enables the phototransistor and P1.3 reads the light level on ADC channel
-A3. Reception through the LCD still needs testing.
+JLCPCB fits the [optical receiver](fabrication/README.md#optical-receiver-q2-and-r5)
+behind the left side of the display. PJ.3 enables phototransistor Q2.
+P1.3 reads the voltage across R5 on ADC channel A3. Reception through
+the LCD still needs testing.
 
 The piezo sounder in the case back needs a boost coil. L1 is **DNP** for
 factory assembly. Hand solder the donor coil or a Panasonic ELT-3KN004B
