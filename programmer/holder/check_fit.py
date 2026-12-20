@@ -67,7 +67,7 @@ def main():
         rear = mask(gerber(watch,'.gbs'))
         pth = list(drill(gerber(watch,'-PTH.drl')))
         vias = [(d,Point(xy)) for d,xy in pth if d < .5]
-        assert len(vias) == 51
+        assert len(vias) == 55
         for face,side in [('front',front),('rear',rear)]:
             clearance = min(side.distance(point)-diam/2 for diam,point in vias)
             assert clearance >= .35, f'{face} mask too close for ink plugging'

@@ -52,8 +52,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -1.6 -0.66)
-		(end -1.27 -0.66)
+		(start -1.6 0.66)
+		(end -1.27 0.66)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -126,4 +126,15 @@
 		(uuid "cb2a77ef-41d6-4615-9a5d-22b3e5505d5e")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/f-91w.3dshapes/LED_OSRAM_Y876.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

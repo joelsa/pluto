@@ -6,7 +6,6 @@
 "C4","100n","Capacitor_SMD:C_0402_1005Metric","Samsung Electro-Mechanics","CL05B104KO5NNNC","C1525","Basic","SMT","https://jlcpcb.com/partdetail/C1525"
 "D1","LO Y876","f-91w:LED_OSRAM_Y876","ams OSRAM","LO Y876-Q2T1-24-0-20-R18-Z","C2899936","Extended","SMT","https://datasheet.lcsc.com/datasheet/pdf/a6f0c1ff3dc0ae1419622c0564d0c46e.pdf?productCode=C2899936"
 "D2","LO Y876","f-91w:LED_OSRAM_Y876","ams OSRAM","LO Y876-Q2T1-24-0-20-R18-Z","C2899936","Extended","SMT","https://datasheet.lcsc.com/datasheet/pdf/a6f0c1ff3dc0ae1419622c0564d0c46e.pdf?productCode=C2899936"
-"L1","10mH","f-91w:L_F-91W_10mH","Casio","F-91W buzzer coil","","Donor","Hand",""
 "Q1","BC846BT","Package_TO_SOT_SMD:SOT-523","CBI","BC846BT","C51315135","Extended","SMT","https://datasheet.lcsc.com/datasheet/pdf/7ddff9a6f18cd59565fc65e876a59184.pdf?productCode=C51315135"
 "R1","10k","Resistor_SMD:R_0402_1005Metric","UNI-ROYAL","0402WGF1002TCE","C25744","Basic","SMT","https://jlcpcb.com/partdetail/C25744"
 "R2","47k","Resistor_SMD:R_0402_1005Metric","UNI-ROYAL","0402WGF4702TCE","C25792","Basic","SMT","https://jlcpcb.com/partdetail/C25792"

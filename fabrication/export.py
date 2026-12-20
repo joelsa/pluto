@@ -112,7 +112,7 @@ def check_plugging(gerbers):
         elif line.startswith("X"):
             x, y = map(float, line[1:].split("Y"))
             holes.append((x, y, diameter))
-    if "METRIC" not in drill or Counter(h[2] for h in holes) != {0.2: 43, 0.3: 8, 0.9: 1, 1.45: 3}:
+    if "METRIC" not in drill or Counter(h[2] for h in holes) != {0.2: 46, 0.3: 9, 0.9: 1, 1.45: 3}:
         raise ValueError("Check plated drill sizes and the via counts in the CAM instructions")
     for face, suffix in (("F", "gts"), ("B", "gbs")):
         mask = (gerbers / f"f-91w-{face}_Mask.{suffix}").read_text()

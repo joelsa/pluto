@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluto / Optical receiver placement</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; padding: 2rem 4%; max-width: 1240px; color: #17343a; font: 1rem/1.5 system-ui, sans-serif }
+  header, nav, main { display: flex; gap: 1.25rem; flex-wrap: wrap }
+  header { align-items: center; justify-content: space-between; border-bottom: 2px solid #096757 }
+  strong, a { color: #096757 }
+  h1 { font-size: clamp(1.65rem, 3vw, 2.2rem); margin: .2rem 0 1rem; letter-spacing: -.03em }
+  nav { gap: .8rem; margin-bottom: .8rem }
+  label { cursor: pointer; display: flex; align-items: center; gap: .3rem; font-weight: 600 }
+  input { accent-color: #096757; width: 1.15rem; height: 1.15rem }
+  main { margin: 1.3rem 0 }
+  figure { flex: 1 1 320px; margin: 0 }
+  h2 { font-size: 1.18rem; margin: 0 0 .6rem }
+  figure svg { width: 100%; aspect-ratio: 1.24; display: block; border: 1px solid #b1c6c7; border-radius: .4rem }
+  figcaption, footer { font-size: .925rem; margin-top: .65rem; color: #415f66 }
+  footer { padding-top: 1rem; border-top: 1px solid #b1c6c7 }
+  .sensor { color: #005b5a; background: #adf5dd }
+  .load { color: #723506; background: #ffda98 }
+  b { padding: .05rem .4rem; border-radius: .25rem }
+  .off .overlay { display: none }
+  @media print { nav { display: none } body { padding: 0 } figure { flex-basis: 40% } }
+</style>
+<header>
+  <div>
+    <strong>PLUTO &nbsp; / &nbsp; F-91W &nbsp; / &nbsp; REV 3</strong>
+    <h1>Optical receiver placement</h1>
+  </div>
+  <nav aria-label="Photo controls">
+    <label><input id="show" type="checkbox" checked>Show parts</label>
+    <label><input id="zoom" type="checkbox" checked>Close-up</label>
+  </nav>
+</header>
+<p><b class="sensor">Q2</b> Everlight ALS-PT19, green dot on the left &emsp;
+   <b class="load">R5</b> 47 kΩ, 0402 &emsp; Both parts are DNP.</p>
+<!-- All overlay coordinates are absolute KiCad millimetres. Images retain their native pixel coordinates. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="parts" stroke="#11353d" stroke-width=".046">
+      <rect x="49.19" y="99.8" width=".8" height=".8" fill="#ffe1a0"/>
+      <rect x="50.69" y="99.8" width=".8" height=".8" fill="#ffe1a0"/>
+      <rect x="49.49" y="99.8" width="1.7" height=".8" rx=".07" fill="#7af6d1"/>
+      <circle cx="49.72" cy="100.2" r=".097" fill="#057248" stroke="none"/>
+      <rect x="49.32" y="101.3" width=".54" height=".64" rx=".11" fill="#ffe1a0"/>
+      <rect x="50.34" y="101.3" width=".54" height=".64" rx=".11" fill="#ffe1a0"/>
+      <rect x="49.575" y="101.35" width="1.05" height=".54" rx=".035" fill="#ffb452"/>
+      <g text-anchor="middle" fill="#102f35" font-family="sans-serif" font-weight="bold" stroke="none">
+        <text x="50.4" y="100.355" font-size=".45">Q2</text>
+        <text x="50.1" y="101.75" font-size=".36">R5</text>
+      </g>
+    </g>
+  </defs>
+</svg>
+<main>
+  <figure>
+    <h2>01 &nbsp; Plastic frame</h2>
+    <svg viewBox="147 777 670 540" data-full="0 0 1861 1798" role="img" aria-label="Q2 and R5 in the opening left of the processor">
+      <image href="../mech/frame.png" width="1861" height="1798"/>
+      <!-- Least-squares fit to P3, P4, P13, MH2, MH1, P14 and P15. -->
+      <g class="overlay" transform="matrix(64.8312 .2138 .0463 65.5681 -2813.6572 -5480.9825)">
+        <use href="#parts"/>
+      </g>
+    </svg>
+    <figcaption>The original board is visible under the overlay. The two new parts share the open recess below the left locating hole.</figcaption>
+  </figure>
+  <figure>
+    <h2>02 &nbsp; Light path through the LCD</h2>
+    <svg viewBox="63 246 259 209" data-full="0 0 680 633" role="img" aria-label="Projected sensor location just left of the first large digit">
+      <image href="../photos/frame.jpg" width="680" height="633"/>
+      <!-- Independent fit to P3, P4, P13, P14 and P15 in the LCD photograph. -->
+      <g class="overlay" transform="matrix(21.35534 .16626 -.08487 21.15215 -907.0136 -1769.8013)">
+        <use href="#parts"/>
+      </g>
+    </svg>
+    <figcaption>Aim the bright area of the phone screen just left of the first large digit. Switch off both backlights before sampling.</figcaption>
+  </figure>
+</main>
+<footer>
+  The parts are projected onto reference photos using the contact and mounting holes.
+  The photos cannot establish vertical clearance or received light levels. Check the fit and compare dark and bright readings with the case closed.
+  <a href="assembly.pdf">Assembly drawing</a> · <a href="../f-91w.pdf">Schematic</a>
+</footer>
+<script>
+  const views = document.querySelectorAll('figure svg')
+  const showParts = document.getElementById('show')
+  const zoom = document.getElementById('zoom')
+  views.forEach(view => { view.dataset.detail = view.getAttribute('viewBox') })
+  function update() {
+    document.body.classList.toggle('off', !showParts.checked)
+    views.forEach(view => view.setAttribute('viewBox', zoom.checked ? view.dataset.detail : view.dataset.full))
+  }
+  showParts.addEventListener('change', update)
+  zoom.addEventListener('change', update)
+  update()
+</script>
+</html>

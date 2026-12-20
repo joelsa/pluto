@@ -1,8 +1,10 @@
 # Ordering Pluto revision 3
 
 Use the [single-board Gerber ZIP](../output.zip) for fabrication. For assembly,
-upload [BOM.csv](BOM.csv) and [CPL.csv](CPL.csv) separately. The [full
-parts list](parts.csv) includes the four hand-fitted items. The [assembly
+upload [BOM.csv](BOM.csv) and [CPL.csv](CPL.csv) separately. The
+[parts list](parts.csv) includes BT1, U2 and Y1 for hand assembly.
+[L1](#buzzer-coil-l1) and the [optional receiver Q2 and R5](#optical-receiver-q2-and-r5)
+are DNP and omitted from all three files. The [assembly
 drawing](assembly.pdf) shows both faces and has a 1:1 fit guide. Print on A4
 at 100% and measure the 10 mm bar before comparing the frame or donor coil.
 
@@ -20,12 +22,12 @@ The VCC contact at X 48.68 mm, Y 102.55 mm is BT1 pad 1.
 | Finish | ENIG, green solder mask on both sides, white legend on top |
 | Castellated holes | **Yes**. Plate before routing. Leave all four half-holes exposed on both faces. |
 | Edge plating | No continuous edge plating |
-| Via covering | **Plugged** with solder mask ink. Cover both faces of all 51 plated vias. |
+| Via covering | **Plugged** with solder mask ink. Cover both faces of all 55 plated vias. |
 | Markings | Remove the order number. Keep both contact areas free of extra ink. |
 | Assembly | Standard PCBA, top side only, one board per set of design files |
 
 Select **Plugged** in the order form and include the drill sizes in the
-order remarks. Both Gerber masks cover all 51 vias. The [clearance map](via-clearances.pdf)
+order remarks. Both Gerber masks cover all 55 vias. The [clearance map](via-clearances.pdf)
 shows the distance from each drill edge to the nearest opening on each
 face. The minimum is 0.366 mm on the front at U1 and 0.391 mm on the back
 at BT1. Both exceed [JLCPCB’s 0.35 mm ink-plugging minimum](https://jlcpcb.com/blog/five-via-finishes).
@@ -49,7 +51,7 @@ and [castellated panel guidance](https://jlcpcb.com/blog/castellated-pcbs-introd
 
 ### Fabrication note for CAM
 
-> Ink-plug all 51 vias (43 × 0.20 mm and 8 × 0.30 mm drill) and cover
+> Ink-plug all 55 vias (46 × 0.20 mm and 9 × 0.30 mm drill) and cover
 > both sides with solder mask. Keep all four castellations open.
 > Please plate and route four half-holes on the outline. P5, P6 and P7
 > are 1.45 mm button holes. P12 is a 0.90 mm piezo connection at the
@@ -81,13 +83,16 @@ the LEDs. Confirm these four orientations visually.
 | --- | --- |
 | U1 | Pin 1 at the upper right, on the top row. Solder the exposed pad to GND. |
 | Q1 | Pin 1 base at lower right, pin 2 emitter at upper right, pin 3 collector at left. |
-| D1 | Left edge, emits left. Cathode at top. |
-| D2 | Right edge, emits right. Cathode at bottom. |
+| D1 | Left edge, emits right toward the LCD. Cathode at bottom. |
+| D2 | Right edge, emits left toward the LCD. Cathode at top. |
+
+The short white lines mark the cathodes. Check the inward-facing windows
+in KiCad's 3D Viewer against the [OSRAM package drawing](https://look.ams-osram.com/m/b8aabf0a68aa28/original/LO-Y876.pdf#page=14).
 
 The [TI package drawing](https://www.ti.com/lit/ds/symlink/msp430fr6972.pdf)
 specifies RGC0064B for U1. The layout uses a 4.25 mm square exposed pad
 with four paste apertures. The ordinary vias sit outside the solder paste.
-The LCD strip, test points, case contacts, L1 and Y1 are paste-free.
+The LCD strip, test points, case contacts, L1, Y1, Q2 and R5 are paste-free.
 
 ## Hand assembly and first fit
 
@@ -95,10 +100,10 @@ The LCD strip, test points, case contacts, L1 and Y1 are paste-free.
    restores the 0.85 mm frame hole MH7 next to L1. The three button
    half-holes retain the original inward contact depth. No hand cutting
    of the plated contacts is intended.
-2. Transfer the approximately **10 mH** L1 from the F-91W. The two
-   1.20 × 1.50 mm lands have a **3.00 mm inner gap**, a **4.20 mm**
-   centre spacing and a 5.40 mm outside span. Dry-fit before soldering. Reuse
-   the rear piezo spring at P12 and keep the plated edge free of excess solder.
+2. Dry-fit the [boost coil](#buzzer-coil-l1) at L1. Check clearance to
+   Q1, the frame boss at MH7 and the case back before hand soldering.
+   Reuse the rear piezo spring at P12 and keep the plated edge free of
+   excess solder.
 3. Fit the [YXC 32.768 kHz crystal](https://www.lcsc.com/product-detail/C2236.html)
    by hand. Rest the 2 × 6 mm can lengthwise in the window, form the leads
    to the right, and insulate the can from C1 and the battery. The opening
@@ -116,19 +121,66 @@ The salvaged coil, LCD assembly and loose CR2016 have no verified LCSC
 numbers in this design. Y1 has LCSC number C2236 and is omitted from SMT
 because its leads must be formed around the routed window.
 
-### Replacement coil search
+### Buzzer coil L1
 
-No stocked 10 mH substitute at JLCPCB, DigiKey or Mouser could be verified
-for this frame. The closest miniature piezo candidate was Panasonic
-ELT-3KN101C. Its nominal body is 3.3 × 3.3 × 2.0 mm with a 5.5 mm overall
-lead span. Its 285 Ω winding and 1.4 mA maximum DC rating would need
-electrical verification even if it cleared the frame. Both [DigiKey](https://www.digikey.com/en/products/detail/panasonic-industry/ELT-3KN101C/19244147)
-and [Mouser](https://au.mouser.com/ProductDetail/Panasonic/ELT-3KN101C?qs=nho8PGNfA6o6bDr%2FbxxdTg%3D%3D)
-list it as obsolete. Check the [Panasonic catalog](https://industrial.panasonic.com/cdbs/www-data/pdf/AGI0000/AGI0000CE1.pdf)
-for winding specifications and the [discontinuation notice](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5545/PDN.PG13207.09.07.2023.pdf)
-before considering old stock. The [Bourns SDR0503-103JL](https://www.digikey.com/en/products/detail/bourns-inc/SDR0503-103JL/2563373)
-is 10 mH but its 5 × 4.8 × 3 mm package exceeds the available space.
-Neither is qualified for this footprint.
+The P12 spring pad connects to L1 pad 2 through the plated half-hole
+and a separate via at X 52.17, Y 105.55 mm. Both paths use 0.50 mm traces.
+The via has a 0.30 mm drill and a 0.60 mm copper diameter. It sits outside
+the spring contact area and is marked 53 on the [clearance map](via-clearances.pdf).
+
+Leave L1 unpopulated at JLCPCB. The two pads have no paste apertures.
+For the buzzer, hand solder the original F-91W coil or a
+[Panasonic ELT-3KN004B](https://industry.panasonic.eu/pd-60651/inductors-coils/power-inductors/voltage-step-up-coils-discontinued-products/chip-3kn-ferrite-core-type/elt3kn004b)
+from old stock. Panasonic has discontinued this part.
+[Joey Castillo](https://www.crowdsupply.com/oddly-specific-objects/sensor-watch-pro/updates/the-enchanted-inductor-how-we-made-sensor-watch-pros-buzzer-loud)
+identified it as a likely match by shape and size. The exact Casio part
+number remains unconfirmed.
+
+[Panasonic’s Type A drawing and ratings](https://mediap.industry.panasonic.eu/assets/imported/industrial.panasonic.com/cdbs/www-data/pdf/AGI0000/AGI0000CE1.pdf)
+give 14 mH ±40%, 125 Ω ±10% and 1.7 mA maximum DC current. The nominal
+body is 3.30 mm across and 1.50 mm high. The terminals span 5.50 mm.
+
+The [watch footprint](../f-91w.pretty/L_Panasonic_ELT-3KN004B_F-91W.kicad_mod)
+keeps the **3.00 mm inner gap** measured on the original PCB and the
+**6.20 mm outer span** from [Panasonic’s land pattern](https://mediap.industry.panasonic.eu/assets/imported/industrial.panasonic.com/cdbs/www-data/pdf/AGI0000/AGI0000COL11.pdf).
+Each pad extends 0.30 mm inward from the recommended 3.60 mm gap. The
+resulting pads measure **1.60 × 1.20 mm** on **4.60 mm centres**.
+
+### Optical receiver Q2 and R5
+
+Leave both parts off for factory assembly. To try receiving light from a
+phone screen, hand solder both in the lower left recess of the plastic frame.
+The [placement preview](receiver.html) projects the footprints onto the
+[frame scan](../mech/frame.png) and the [LCD photo](../photos/frame.jpg).
+Open it locally with the repository's image folders in place.
+
+| Part | Centre in KiCad, mm | Hand-fit option |
+| --- | --- | --- |
+| Q2 | X 50.34, Y 100.20 | [Everlight ALS-PT19-315C/L177/TR8, C146233](https://jlcpcb.com/partdetail/EverlightElec-ALS_PT19_315C_L177TR8/C146233), 1.7 × 0.8 × 0.6 mm nominal |
+| R5 | X 50.10, Y 101.62 | [47 kΩ 0402, C25792](https://jlcpcb.com/partdetail/C25792), the same resistor as R2 |
+
+With the LCD contacts at the top, point Q2's clear face toward the glass.
+The green dot marks **emitter 2 on the left**, next to the short white
+line. Collector 1 is on the right. See the [Everlight package drawing,
+page 2](https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/ALS-PT19-315C-L177-TR8_V8.pdf#page=2).
+The optical surface needs to stay clean. Dry-fit the frame and LCD before
+closing the watch. The photos establish approximate lateral clearance only.
+
+The [3D close-up](receiver-3d.png) shows Q2 and R5 fitted beside D1.
+The [receiver](../f-91w.3dshapes/Q_Everlight_ALS-PT19-315C.step) and
+[backlight](../f-91w.3dshapes/LED_OSRAM_Y876.step) STEP models use nominal
+package dimensions. The internal features are illustrative. To regenerate
+both models, run `python3 mech/optical_models.py` from the project root
+with build123d 0.10 installed.
+
+For a first test, disable both backlights, blank the LCD segments above
+Q2 and set P1.3 (U1 pin 41, `OPT_RX`) to analog input A3 without pulls.
+Drive PJ.3 (U1 pin 24, `OPT_EN`) high to supply the collector. R5 converts
+emitter current to a voltage that rises with illumination. Allow the ADC
+input to settle and compare readings with dark and bright phone screens
+through the closed watch. Drive PJ.3 low between readings. Check the
+signal again as the cell discharges. Everlight specifies operation from
+2.5 V. Light transmission, timing and signal margin remain unverified.
 
 ## Rebuilding the files
 
